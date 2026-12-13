@@ -27,4 +27,19 @@ class CategorizerTest {
         // "сад" as a word start must not catch "сада" etc.; "Садовска" is not the USA.
         assertEquals(Category.MAKEDONIJA, cat("Садовска ја отвори изложбата"))
     }
+
+    @Test
+    fun techStoriesWithoutLabelsGoToTehnologija() {
+        assertEquals(Category.TEHNOLOGIJA, cat("OpenAI претстави нов GPT модел за вештачка интелигенција"))
+        assertEquals(Category.TEHNOLOGIJA, cat("Samsung го претстави новиот смартфон со Android 17", "Вести"))
+        // One passing mention is not enough.
+        assertEquals(Category.HRONIKA, cat("Украден телефон во Скопје", "Хроника"))
+        assertEquals(Category.MAKEDONIJA, cat("Нов телефонски број за граѓаните во Скопје"))
+    }
+
+    @Test
+    fun latinPolitikaIsNotIt() {
+        assertEquals(Category.MAKEDONIJA, cat("Седница на Собранието", "Politika"))
+        assertEquals(Category.TEHNOLOGIJA, cat("Нешто ново", "IT"))
+    }
 }

@@ -24,4 +24,6 @@ val DefaultSources: List<FeedSource> = listOf(
     FeedSource("Радио МОФ", "https://www.radiomof.mk/feed/"),
     FeedSource("Точка", "https://tocka.com.mk/rss"),
     FeedSource("Спорт1", "https://sport1.mk/feed/", Category.SPORT),
+    FeedSource("IT.mk", "https://it.mk/feed/", Category.TEHNOLOGIJA),
+    FeedSource("Смартпортал", "https://smartportal.mk/feed/", Category.TEHNOLOGIJA),
 )
